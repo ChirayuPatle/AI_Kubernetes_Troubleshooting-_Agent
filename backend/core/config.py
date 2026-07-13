@@ -1,9 +1,11 @@
+from pathlib import Path
+
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=".env",
+        env_file=[Path(__file__).resolve().parent.parent / ".env", ".env"],
         env_file_encoding="utf-8",
         extra="ignore",
     )
@@ -14,6 +16,7 @@ class Settings(BaseSettings):
 
     openrouter_api_key: str = ""
     openrouter_model: str = ""
+    openrouter_max_tokens: int = 40000
     kubeconfig_path: str = ""
 
 
