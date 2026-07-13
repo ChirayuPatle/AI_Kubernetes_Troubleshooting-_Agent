@@ -23,6 +23,7 @@ class InvestigationPayload(BaseModel):
 class InvestigationResponse(BaseModel):
     status: str
     investigation: InvestigationPayload | None = None
+    diagnosis: dict[str, Any] | None = None
     message: str | None = None
 
 
