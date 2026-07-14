@@ -19,9 +19,10 @@ export async function fetchHealth() {
   return response.data;
 }
 
-export async function runInvestigation(namespace?: string | null) {
+export async function runInvestigation(namespace?: string | null, clusterContext?: string | null) {
   const response = await apiClient.post<InvestigationResponse>("/investigate", {
     namespace: namespace ?? undefined,
+    cluster_context: clusterContext ?? undefined,
   });
   return response.data;
 }

@@ -9,6 +9,7 @@ interface InvestigateButtonProps {
   onProgressChange?: (steps: string[]) => void;
   onDiagnosisChange?: (diagnosis: InvestigationDiagnosis | null) => void;
   onHistoryChange?: (updater: (current: InvestigationHistoryItem[]) => InvestigationHistoryItem[]) => void;
+  clusterContext?: string;
 }
 
 const progressSteps = [
@@ -25,6 +26,7 @@ export default function InvestigateButton({
   onProgressChange,
   onDiagnosisChange,
   onHistoryChange,
+  clusterContext,
 }: InvestigateButtonProps) {
   const [isLoading, setIsLoading] = useState(false);
 
@@ -37,7 +39,7 @@ export default function InvestigateButton({
     onProgressChange?.(steps);
 
     try {
-      const response = await runInvestigation();
+      const response = await runInvestigation(undefined, clusterContext || undefined);
       const diagnosis = response.diagnosis ?? null;
       onDiagnosisChange?.(diagnosis);
 

@@ -10,6 +10,7 @@ class HealthResponse(BaseModel):
 
 class InvestigationRequest(BaseModel):
     namespace: str | None = None
+    cluster_context: str | None = None
 
 
 class InvestigationPayload(BaseModel):

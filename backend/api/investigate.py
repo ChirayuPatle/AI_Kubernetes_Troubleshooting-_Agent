@@ -31,7 +31,7 @@ def investigate(request: InvestigationRequest | None = None) -> InvestigationRes
     request = request or InvestigationRequest()
 
     try:
-        service = InvestigationService()
+        service = InvestigationService(context=request.cluster_context)
         investigation_data = service.run(namespace=request.namespace)
         investigation = InvestigationPayload(**investigation_data)
 
@@ -42,6 +42,9 @@ def investigate(request: InvestigationRequest | None = None) -> InvestigationRes
             diagnosis = _normalize_diagnosis(diagnosis_result.get("diagnosis"))
         else:
             message = diagnosis_result.get("error", "AI diagnosis unavailable")
+
+        if not diagnosis and not message:
+            message = "Unable to produce a diagnosis for this cluster context."
 
         return InvestigationResponse(
             status="success",
