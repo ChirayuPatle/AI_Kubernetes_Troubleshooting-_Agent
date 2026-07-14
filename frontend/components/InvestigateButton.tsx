@@ -8,7 +8,7 @@ import type { InvestigationDiagnosis, InvestigationHistoryItem } from "@/types";
 interface InvestigateButtonProps {
   onProgressChange?: (steps: string[]) => void;
   onDiagnosisChange?: (diagnosis: InvestigationDiagnosis | null) => void;
-  onHistoryChange?: (history: InvestigationHistoryItem[]) => void;
+  onHistoryChange?: (updater: (current: InvestigationHistoryItem[]) => InvestigationHistoryItem[]) => void;
 }
 
 const progressSteps = [

@@ -34,3 +34,8 @@ export interface InvestigationHistoryItem {
   confidence: string;
   status: string;
 }
+
+export interface UserSession {
+  name: string;
+  email: string;
+}
