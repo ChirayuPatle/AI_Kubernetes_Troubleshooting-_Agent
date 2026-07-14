@@ -11,8 +11,9 @@ from backend.kubernetes.pod_inspector import PodInspector
 class InvestigationService:
     """Orchestrate Kubernetes evidence collection like a junior DevOps engineer."""
 
-    def __init__(self, executor: KubectlExecutor | None = None) -> None:
-        self.executor = executor or KubectlExecutor()
+    def __init__(self, executor: KubectlExecutor | None = None, *, context: str | None = None) -> None:
+        self.executor = executor or KubectlExecutor(context=context)
+        self.context = context
         self.pod_inspector = PodInspector(self.executor)
         self.logs_collector = LogsCollector(self.executor)
         self.events_analyzer = EventsAnalyzer(self.executor)
@@ -43,5 +44,5 @@ class InvestigationService:
         return investigation
 
 
-def run_investigation(namespace: str | None = None) -> dict:
-    return InvestigationService().run(namespace=namespace)
+def run_investigation(namespace: str | None = None, *, context: str | None = None) -> dict:
+    return InvestigationService(context=context).run(namespace=namespace)

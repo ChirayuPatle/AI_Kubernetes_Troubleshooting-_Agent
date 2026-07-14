@@ -16,6 +16,7 @@ export default function HomePage() {
   const [session, setSession] = useState<UserSession | null>(null);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
+  const [clusterContext, setClusterContext] = useState("");
 
   useEffect(() => {
     const savedSession = window.localStorage.getItem(STORAGE_KEY);
@@ -126,10 +127,27 @@ export default function HomePage() {
           </button>
         </div>
 
+        <div className="mb-6 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+          <label className="mb-2 block text-sm font-medium text-slate-300" htmlFor="cluster-context">
+            Cluster Context
+          </label>
+          <input
+            id="cluster-context"
+            value={clusterContext}
+            onChange={(event) => setClusterContext(event.target.value)}
+            placeholder="e.g. docker-desktop or dev-cluster"
+            className="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-white outline-none"
+          />
+          <p className="mt-2 text-xs text-slate-500">
+            Leave blank to use the default kubeconfig context.
+          </p>
+        </div>
+
         <InvestigateButton
           onProgressChange={setProgressSteps}
           onDiagnosisChange={setDiagnosis}
           onHistoryChange={setHistory}
+          clusterContext={clusterContext}
         />
 
         <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
