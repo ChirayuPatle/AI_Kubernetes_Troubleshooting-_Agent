@@ -1,29 +1,129 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import InvestigateButton from "@/components/InvestigateButton";
 import SystemStatus from "@/components/SystemStatus";
-import type { InvestigationDiagnosis, InvestigationHistoryItem } from "@/types";
+import type { InvestigationDiagnosis, InvestigationHistoryItem, UserSession } from "@/types";
+
+const STORAGE_KEY = "ai-k8s-session";
+const HISTORY_KEY = "ai-k8s-history";
 
 export default function HomePage() {
   const [progressSteps, setProgressSteps] = useState<string[]>([]);
   const [diagnosis, setDiagnosis] = useState<InvestigationDiagnosis | null>(null);
   const [history, setHistory] = useState<InvestigationHistoryItem[]>([]);
+  const [session, setSession] = useState<UserSession | null>(null);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    const savedSession = window.localStorage.getItem(STORAGE_KEY);
+    if (savedSession) {
+      try {
+        setSession(JSON.parse(savedSession));
+      } catch {
+        window.localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+
+    const savedHistory = window.localStorage.getItem(HISTORY_KEY);
+    if (savedHistory) {
+      try {
+        setHistory(JSON.parse(savedHistory));
+      } catch {
+        window.localStorage.removeItem(HISTORY_KEY);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    if (session) {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
+    }
+  }, [session]);
+
+  useEffect(() => {
+    window.localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  }, [history]);
+
+  const handleLogin = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!name.trim() || !email.trim()) {
+      return;
+    }
+
+    setSession({ name: name.trim(), email: email.trim() });
+  };
+
+  const handleLogout = () => {
+    setSession(null);
+    window.localStorage.removeItem(STORAGE_KEY);
+  };
+
+  if (!session) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-10">
+        <div className="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/80 p-8 shadow-2xl">
+          <p className="mb-2 text-sm font-medium uppercase tracking-widest text-sky-400">
+            AI Kubernetes Agent
+          </p>
+          <h1 className="mb-3 text-2xl font-semibold text-white">
+            Sign in to access the dashboard
+          </h1>
+          <p className="mb-6 text-sm text-slate-400">
+            Use this simple login to continue to the investigation experience.
+          </p>
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <input
+              type="text"
+              value={name}
+              onChange={(event) => setName(event.target.value)}
+              placeholder="Your name"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none"
+            />
+            <input
+              type="email"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              placeholder="you@example.com"
+              className="w-full rounded-lg border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white outline-none"
+            />
+            <button
+              type="submit"
+              className="w-full rounded-lg bg-sky-500 px-4 py-3 text-sm font-semibold text-white transition hover:bg-sky-400"
+            >
+              Login
+            </button>
+          </form>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="flex min-h-screen items-center justify-center bg-slate-950 px-6 py-10">
       <div className="w-full max-w-4xl rounded-2xl border border-slate-800 bg-slate-900/80 p-8 shadow-2xl">
-        <div className="mb-8 text-center">
-          <p className="mb-2 text-sm font-medium uppercase tracking-widest text-sky-400">
-            AI Kubernetes Agent
-          </p>
-          <h1 className="mb-3 text-3xl font-semibold text-white">
-            Troubleshoot Kubernetes with AI
-          </h1>
-          <p className="text-slate-400">
-            Run a quick investigation and receive a beginner-friendly diagnosis.
-          </p>
+        <div className="mb-8 flex flex-col gap-4 border-b border-slate-800 pb-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="mb-2 text-sm font-medium uppercase tracking-widest text-sky-400">
+              AI Kubernetes Agent
+            </p>
+            <h1 className="mb-3 text-3xl font-semibold text-white">
+              Troubleshoot Kubernetes with AI
+            </h1>
+            <p className="text-slate-400">
+              Welcome back, {session.name}. Run an investigation and review the diagnosis.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={handleLogout}
+            className="rounded-lg border border-slate-700 px-4 py-2 text-sm text-slate-300 transition hover:border-slate-500 hover:text-white"
+          >
+            Logout
+          </button>
         </div>
 
         <InvestigateButton
