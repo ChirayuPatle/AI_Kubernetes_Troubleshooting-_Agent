@@ -15,7 +15,7 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:3000"]
 
     openrouter_api_key: str = ""
-    openrouter_model: str = ""
+    openrouter_model: str = "qwen/qwen3-coder"
     openrouter_max_tokens: int = 40000
     kubeconfig_path: str = ""
 

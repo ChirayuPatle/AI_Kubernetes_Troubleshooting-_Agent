@@ -107,8 +107,8 @@ Optional body to scope a namespace:
 
 | Variable             | Description                    |
 |---------------------|--------------------------------|
-| `OPENROUTER_API_KEY`| OpenRouter API key (future)    |
-| `OPENROUTER_MODEL`  | LLM model name (future)        |
+| `OPENROUTER_API_KEY`| OpenRouter API key (from InsForge) |
+| `OPENROUTER_MODEL`  | LLM model name (e.g. `qwen/qwen3-coder`) |
 | `KUBECONFIG_PATH`   | Path to kubeconfig (future)    |
 
 **Frontend** (`frontend/.env.local`):
@@ -119,4 +119,4 @@ Optional body to scope a namespace:
 
 ## Status
 
-Foundation and Kubernetes investigation layer complete. AI reasoning is not yet implemented.
+Foundation, Kubernetes investigation layer, and AI reasoning engine complete.
